@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worksheet: The Fall of the House of Usher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English+SC&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #1a1a24;
+            --card-bg: #252636;
+            --accent-purple: #8176af;
+            --accent-red: #c95151;
+            --text-main: #e2e4ed;
+            --text-muted: #a3a7be;
+            --border-color: #3f415c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Header / Banner Styling */
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .subtitle {
+            font-family: 'IM Fell English SC', serif;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+            letter-spacing: 1px;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .student-info input {
+            flex: 1;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            color: #fff;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .btn-pdf {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(201, 81, 81, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf:hover {
+            background-color: #df5d5d;
+            transform: translateY(-2px);
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            border-left: 4px solid var(--accent-purple);
+            padding-left: 12px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            margin-top: 40px;
+        }
+
+        /* Story Block text styling */
+        .story-text {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .story-text p {
+            margin-bottom: 18px;
+        }
+        .story-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Part 2: MCQs */
+        .q-block {
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .q-block:hover {
+            border-left-color: var(--accent-purple);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .option input {
+            margin-right: 12px;
+            accent-color: var(--accent-purple);
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        /* Part 3: Written Response Area */
+        .response-box-container {
+            margin-top: 20px;
+        }
+        
+        .prompt-text {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .spacious-textarea {
+            width: 100%;
+            min-height: 200px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 20px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        .spacious-textarea:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(129, 118, 175, 0.2);
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        /* PDF Layout Optimization styles (applied only during print/PDF generation) */
+        .pdf-mode {
+            background: #ffffff !important;
+            color: #000000 !important;
+            padding: 20px !important;
+        }
+        .pdf-mode .container {
+            background: #ffffff !important;
+            color: #000000 !important;
+            box-shadow: none !important;
+            border: none !important;
+            padding: 10px !important;
+        }
+        .pdf-mode h1, .pdf-mode h2, .pdf-mode .q-text, .pdf-mode .prompt-text {
+            color: #111111 !important;
+        }
+        .pdf-mode .subtitle {
+            color: #444444 !important;
+        }
+        .pdf-mode .story-text {
+            background: #f7f7f9 !important;
+            border: 1px solid #ddd !important;
+            color: #222 !important;
+        }
+        .pdf-mode .student-info input {
+            background: #fff !important;
+            border: 1px solid #aaa !important;
+            color: #000 !important;
+        }
+        .pdf-mode .spacious-textarea {
+            background: #fff !important;
+            border: 2px solid #555 !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="worksheet">
+        
+        <header>
+            <h1>The Fall of the House of Usher</h1>
+            <div class="subtitle">Student Reading & Comprehension Worksheet</div>
+            
+            <div class="student-info">
+                <input type="text" id="studentName" placeholder="Student Name" />
+                <input type="text" id="classPeriod" placeholder="Class / Period" />
+                <input type="text" id="assignmentDate" placeholder="Date" />
+            </div>
+        </header>
+
+        <div class="action-bar">
+            <button class="btn-pdf" id="downloadBtn" onclick="generatePDF()">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;">
+                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Download PDF
+            </button>
+        </div>
+
+        <h2>Part 1: The Story (High School Adaptation)</h2>
+        <div class="story-text">
+            <p>During a dull, dark, and soundless autumn day, I was riding alone on horseback through a dreary tract of country. As the shades of evening drew near, I finally found myself within view of the melancholy House of Usher. At my very first glimpse of the building, an insufferable feeling of gloom filled my spirit. I looked upon the bleak walls, the vacant, eye-like windows, and a few decayed trees with an utter depression of soul.</p>
+            
+            <p>I was planning to spend several weeks here. The owner of the mansion, Roderick Usher, had been one of my closest companions in boyhood, but many years had passed since our last meeting. Recently, he had sent me a wildly urgent letter. He wrote of an acute physical illness and a deep mental disorder that oppressed him, expressing a desperate desire to see me—his only personal friend. He hoped that my companionship would help alleviate his suffering.</p>
+            
+            <p>When I stepped inside, the valet led me through dark and intricate hallways to Roderick’s large, lofty studio. The room was full of comfortless, antique furniture, scattered books, and musical instruments, all wrapped in an atmosphere of hopeless sorrow. Roderick himself had altered terribly; his skin was ghostly pale, his eyes were unnaturally large and full of light, and his wild, silky hair floated around his face rather than falling down. He suffered from a morbid acuteness of the senses: he could only tolerate the blandest food, wear clothing of a specific texture, and his eyes were tortured by light. He confessed that he was locked in a battle with a grim phantom—FEAR itself.</p>
+            
+            <p>I also learned of his twin sister, the Lady Madeline, who had been suffering from a mysterious, incurable wasting disease that threw her into cataleptic, death-like trances. Tragically, on the very evening of my arrival, she succumbed to her illness. At Roderick's request, we temporarily entombed her body within an ancient, deep vault located directly underneath my sleeping chamber. As we looked upon her face in the coffin, I noticed a striking resemblance between the twins and a faint, eerie flush remaining on her cheeks.</p>
+            
+            <p>Days passed in heavy grief, and Roderick’s madness grew more intense. One stormy night, about a week later, neither of us could sleep. To calm him down, I began reading aloud from an old medieval romance called the "Mad Trist" by Sir Launcelot Canning. As I read the story's dramatic descriptions—the breaking of a door, the shriek of a dying dragon, and the clattering sound of a shield falling—I was horrified to hear those exact sound effects echoing faintly from deep within the house!</p>
+            
+            <p>Suddenly, Roderick threw open his chair, rocked from side to side, and whispered the terrifying truth: <em>"We have put her living into the tomb!"</em> He had heard her muffled movements for days but dared not speak. At that very instant, the heavy antique doors of the chamber swung wide open. There stood the Lady Madeline of Usher, her white robes stained with blood from her desperate struggle to escape. With a final, agonizing shriek, she fell heavily inward upon her brother, and in her violent death-throes, bore him to the floor a corpse—a victim to the terrors he had anticipated.</p>
+            
+            <p>Horrified, I fled from the room and from the mansion. Outside, a fierce storm raged. Suddenly, a wild, blood-red light shot across my path. I turned to look back at the source, only to see the thin, zigzag crack in the house's front wall rapidly widening. The fierce wind howled, the entire structure split apart, and the ancient, crumbling walls of the House of Usher sank violently into the dark, silent waters of the tarn below.</p>
+        </div>
+
+        <h2>Part 2: Reading Comprehension</h2>
+        
+        <div class="q-block">
+            <div class="q-text">1. What feeling does the narrator experience upon his first glimpse of the House of Usher?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q1" value="A"> A) Excitement to see his old friend</label>
+                <label class="option"><input type="radio" name="q1" value="B"> B) An insufferable sense of gloom</label>
+                <label class="option"><input type="radio" name="q1" value="C"> C) Peaceful nostalgia for his childhood</label>
+                <label class="option"><input type="radio" name="q1" value="D"> D) Curiosity about its unique architecture</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">2. Why did the narrator travel to the mansion in the first place?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q2" value="A"> A) He was invited to Lady Madeline's wedding</label>
+                <label class="option"><input type="radio" name="q2" value="B"> B) He inherited part of the Usher family estate</label>
+                <label class="option"><input type="radio" name="q2" value="C"> C) Roderick sent an urgent letter seeking help for his mental disorder</label>
+                <label class="option"><input type="radio" name="q2" value="D"> D) He was trying to escape a dangerous storm in his hometown</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">3. Which symptom describes Roderick Usher's morbid condition?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q3" value="A"> A) An extreme, painful over-sensitivity of all the senses</label>
+                <label class="option"><input type="radio" name="q3" value="B"> B) Sudden bouts of complete and total memory loss</label>
+                <label class="option"><input type="radio" name="q3" value="C"> C) Inability to speak or move his limbs during the day</label>
+                <label class="option"><input type="radio" name="q3" value="D"> D) A strange obsession with escaping the mansion</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">4. What is unique about the connection between Roderick and Lady Madeline?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q4" value="A"> A) They are fierce rivals competing for the family inheritance</label>
+                <label class="option"><input type="radio" name="q4" value="B"> B) They communicate only through secret written letters</label>
+                <label class="option"><input type="radio" name="q4" value="C"> C) They are identical twins who share a deep, mysterious understanding</label>
+                <label class="option"><input type="radio" name="q4" value="D"> D) They were separated at birth and barely recognize one another</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">5. Where do Roderick and the narrator place Lady Madeline's coffin?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q5" value="A"> A) In an abandoned graveyard down by the lake</label>
+                <label class="option"><input type="radio" name="q5" value="B"> B) Inside the mansion's main library room</label>
+                <label class="option"><input type="radio" name="q5" value="C"> C) Directly into the deep, dark tarn outside</label>
+                <label class="option"><input type="radio" name="q5" value="D"> D) In a deep vault directly underneath the narrator’s room</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">6. What text does the narrator read aloud to Roderick during the stormy night?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q6" value="A"> A) A book of dark poetry composed by Roderick</label>
+                <label class="option"><input type="radio" name="q6" value="B"> B) A medieval romance titled the "Mad Trist"</label>
+                <label class="option"><input type="radio" name="q6" value="C"> C) A collection of scientific articles about medicine</label>
+                <label class="option"><input type="radio" name="q6" value="D"> D) A journal detailing the history of the house</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">7. What terrifying parallel happens while the narrator reads the story?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q7" value="A"> A) Lightning repeatedly strikes the room's windows</label>
+                <label class="option"><input type="radio" name="q7" value="B"> B) The actual sounds described in the book echo inside the house</label>
+                <label class="option"><input type="radio" name="q7" value="C"> C) Roderick begins to transform physically into a knight</label>
+                <label class="option"><input type="radio" name="q7" value="D"> D) The candles extinguish one by one without any wind</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">8. What shocking realization does Roderick scream out during the reading?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q8" value="A"> A) That the house is haunted by their ancestors</label>
+                <label class="option"><input type="radio" name="q8" value="B"> B) That he has accidentally poisoned the narrator</label>
+                <label class="option"><input type="radio" name="q8" value="C"> C) That they buried Lady Madeline alive in the tomb</label>
+                <label class="option"><input type="radio" name="q8" value="D"> D) That his illness has magically cured itself</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">9. How do Roderick and Madeline die?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q9" value="A"> A) They both drown when the floor suddenly collapses</label>
+                <label class="option"><input type="radio" name="q9" value="B"> B) Madeline collapses onto Roderick, and he dies from sheer terror</label>
+                <label class="option"><input type="radio" name="q9" value="C"> C) They are trapped in a fire caused by the stormy lightning</label>
+                <label class="option"><input type="radio" name="q9" value="D"> D) The narrator attacks them in a fit of sudden madness</label>
+            </div>
+        </div>
+
+        <div class="q-block">
+            <div class="q-text">10. What happens to the physical house at the very end of the story?</div>
+            <div class="options-list">
+                <label class="option"><input type="radio" name="q10" value="A"> A) It is restored perfectly by the next morning</label>
+                <label class="option"><input type="radio" name="q10" value="B"> B) A new family arrives to take over the mansion</label>
+                <label class="option"><input type="radio" name="q10" value="C"> C) It splits down the crack and sinks entirely into the tarn</label>
+                <label class="option"><input type="radio" name="q10" value="D"> D) It remains completely unchanged despite the storm</label>
+            </div>
+        </div>
+
+
+        <h2>Part 3: Short Answer Response</h2>
+        <div class="response-box-container">
+            <p class="prompt-text">
+                <strong>Analysis Prompt:</strong> Explain how Edgar Allan Poe uses the physical condition of the House of Usher (such as the crumbling stones and the zigzag crack) to symbolize the mental state and eventual downfall of the Usher family line. Use evidence from your reading to back up your thoughts.
+            </p>
+            <textarea class="spacious-textarea" id="studentResponse" placeholder="Type your full paragraph analysis here... This box is designed with plenty of room to write and review your work clearly."></textarea>
+        </div>
+
+        <footer>
+            <p>Gothic Literature Study Guide &copy; High School English Curriculum</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function generatePDF() {
+            // Get the element we want to print
+            const element = document.getElementById('worksheet');
+            
+            // Temporary apply styling adjustments to convert text input fields and textarea content cleanly into the PDF view
+            document.body.classList.add('pdf-mode');
+            
+            // Hide the download button during compilation so it doesn't print itself
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.style.display = 'none';
+
+            // Gather student name to dynamic save custom file titles
+            const sName = document.getElementById('studentName').value.trim() || "Student";
+            const clearFileName = `House_of_Usher_Worksheet_${sName.replace(/\s+/g, '_')}.pdf`;
+
+            // Configuration properties for html2pdf
+            const opt = {
+                margin:       [15, 15, 15, 15], // Top, Left, Bottom, Right standard print margins
+                filename:     clearFileName,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false },
+                jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css'] } // Keeps questions from split awkwardly across page breaks
+            };
+
+            // Run the tool promise chain to capture and down load
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore interactive elements back to the website display mode safely
+                downloadBtn.style.display = 'inline-flex';
+                document.body.classList.remove('pdf-mode');
+            }).catch(err => {
+                console.error("PDF generation failed: ", err);
+                downloadBtn.style.display = 'inline-flex';
+                document.body.classList.remove('pdf-mode');
+            });
+        }
+    </script>
+</body>
+</html>
